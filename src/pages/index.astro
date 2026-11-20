@@ -28,12 +28,30 @@ const upcoming = projects.filter(
 
 const testimonials = home?.testimonials ?? [];
 const companies = home?.companies ?? [];
+
+// Exhibitions that have not ended yet (compared at build time).
+const today = new Date().toISOString().slice(0, 10);
+const exhibitions = (home?.exhibitions ?? []).filter((e) => e.endDate >= today);
+const projectBySlug = new Map(projects.map((p) => [p.slug, p]));
+
+// '2026-09-17' → '17 September'; range like '17 September – 10 October 2026'.
+const dayMonth = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long' });
+const full = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const s = (iso: string) => iso + 'T00:00:00Z';
+const YEAR = new Date().getFullYear();
+const fmtDate = (iso: string) => (new Date(s(iso)).getUTCFullYear() === YEAR ? dayMonth.format(new Date(s(iso))) : full.format(new Date(s(iso))));
+const fmtRange = (start: string, end: string) => {
+  const sy = new Date(s(start)).getUTCFullYear();
+  const ey = new Date(s(end)).getUTCFullYear();
+  if (sy === ey && sy === YEAR) return `${dayMonth.format(new Date(s(start)))} – ${dayMonth.format(new Date(s(end)))}`;
+  return `${fmtDate(start)} – ${fmtDate(end)}`;
+};
 ---
 
 <Base>
     <Hero greeting={greeting} intro={intro} images={ring} />
 
-  <section class="wrap">
+  <section class="wrap section">
     <h2 class="eyebrow section-head">Selected Projects</h2>
     <div class="selected-row">
       {featured.map((project) => <SelectedCard project={project} />)}
@@ -41,9 +59,52 @@ const companies = home?.companies ?? [];
   </section>
 
   {
+    exhibitions.length > 0 && (
+      <section class="wrap section">
+        <h2 class="eyebrow section-head">On View</h2>
+        <ul class="exhibitions" data-exhibitions>
+          {exhibitions.map((e) => (
+            <li class="exhibitions__row" data-end={e.endDate}>
+              <span class="exhibitions__dates">
+                {fmtRange(e.startDate, e.endDate)}
+              </span>
+              <span class="exhibitions__name">
+                {e.link ? (
+                  <a href={e.link} target="_blank" rel="noopener" class="link-underline">
+                    {e.name}
+                  </a>
+                ) : (
+                  e.name
+                )}
+                {e.location && <span class="exhibitions__location"> — {e.location}</span>}
+              </span>
+              {e.works?.length > 0 && (
+                <ul class="exhibitions__works">
+                  {e.works.map((slug) => {
+                    const p = projectBySlug.get(slug);
+                    return (
+                      p && (
+                        <li>
+                          <a href={`/projects/${p.slug}`} class="exhibitions__work link-underline">
+                            {p.entry.title}
+                          </a>
+                        </li>
+                      )
+                    );
+                  })}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
     companies.length > 0 && (
-      <section class="wrap logos-section">
-        <h2 class="eyebrow section-head">Companies who trust me</h2>
+      <section class="wrap section">
+        <h2 class="eyebrow section-head">Companies I have collaborated with</h2>
         <ul class="logos">
           {companies.map((c) => (
             <li class="logos__item">
@@ -61,7 +122,7 @@ const companies = home?.companies ?? [];
 
   {
     upcoming.length > 0 && (
-      <section class="wrap">
+      <section class="wrap section">
         <h2 class="eyebrow section-head">Upcoming Projects</h2>
         <ul class="upcoming">
           {upcoming.map((p) => (
@@ -104,11 +165,26 @@ const companies = home?.companies ?? [];
   }
 </Base>
 
+<script>
+  // Hide rows whose end date has passed (build-time filter is the first pass; this covers later dates without needing a rebuild).
+  const list = document.querySelector('[data-exhibitions]');
+  if (list) {
+    const today = new Date().toISOString().slice(0, 10);
+    for (const row of list.querySelectorAll('[data-end]')) {
+      if (row.dataset.end && row.dataset.end < today) row.remove();
+    }
+    if (!list.querySelector('[data-end]')) list.closest('section')?.remove();
+  }
+</script>
+
 <style>
   .section-head {
     padding-top: 0.75rem;
     border-top: 1px solid var(--line-strong);
     margin: 0 0 1.25rem;
+  }
+  .section {
+    margin-top: clamp(3rem, 7vw, 5rem);
   }
   .selected-row {
     display: grid;
@@ -168,6 +244,44 @@ const companies = home?.companies ?? [];
     font-size: var(--f6);
   }
 
+  /* Exhibitions — dense rows like upcoming projects. */
+  .exhibitions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .exhibitions__row {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+  }
+  .exhibitions__dates {
+    font-size: var(--f6);
+    color: var(--ink-soft);
+  }
+  .exhibitions__name {
+    font-size: var(--f5);
+  }
+  .exhibitions__location {
+    color: var(--ink-soft);
+    font-size: var(--f6);
+  }
+  .exhibitions__works {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    font-size: var(--f6);
+    color: var(--ink-soft);
+  }
+
   /* Testimonials — quiet quote cards on hairlines. */
   .quotes {
     display: grid;
@@ -202,10 +316,8 @@ const companies = home?.companies ?? [];
   }
 
   /* Companies logo strip. */
-  .logos-section {
-    padding-top: clamp(3rem, 7vw, 5rem);
-  }
   .logos {
+    margin-top: 1.75rem;
     list-style: none;
     margin: 0;
     padding: 0;

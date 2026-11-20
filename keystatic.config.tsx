@@ -230,6 +230,26 @@ export default config({
             itemLabel: (p) => p.fields.name.value || 'Company',
           }
         ),
+        exhibitions: fields.array(
+          fields.object({
+            name: fields.text({ label: 'Exhibition name', validation: { isRequired: true } }),
+            location: fields.text({ label: 'Location / venue' }),
+            startDate: fields.date({ label: 'Start date', validation: { isRequired: true } }),
+            endDate: fields.date({ label: 'End date', validation: { isRequired: true } }),
+            link: fields.url({ label: 'Link', description: 'Optional' }),
+            works: fields.array(
+              fields.relationship({ label: 'Work', collection: 'projects' }),
+              {
+                label: 'Works on show',
+                itemLabel: () => 'Work',
+              }
+            ),
+          }),
+          {
+            label: 'Current exhibitions',
+            itemLabel: (p) => p.fields.name.value || 'Exhibition',
+          }
+        ),
         testimonials: fields.array(
           fields.object({
             quote: fields.text({

@@ -2,102 +2,114 @@ greeting: Hello!
 intro: I am a designer and an engineer. I like to build things for creative enquiry.
 companies:
   - name: Propelland
-    logo: /images/companies/propelland.com.png
+    logo: /images/companies/companies/0/logo.png
     url: https://www.propelland.com
   - name: The Overview Effect
-    logo: /images/companies/the-overview-effect.svg
-    url: ''
+    logo: /images/companies/companies/1/logo.svg
   - name: IED Madrid
-    logo: /images/companies/iedmadrid.com.svg
+    logo: /images/companies/companies/2/logo.svg
     url: https://www.iedmadrid.com
   - name: IDC School of Design, IIT Bombay
-    logo: /images/companies/idc.iitb.ac.in.png
+    logo: /images/companies/companies/3/logo.png
     url: https://www.idc.iitb.ac.in
   - name: Tata Motors
-    logo: /images/companies/tatamotors.com.svg
+    logo: /images/companies/companies/4/logo.svg
     url: https://www.tatamotors.com
   - name: Museo Reina Sofía
-    logo: /images/companies/museoreinasofia.es.svg
+    logo: /images/companies/companies/5/logo.svg
     url: https://www.museoreinasofia.es
   - name: heated.studio
-    logo: /images/companies/heated.studio.png
+    logo: /images/companies/companies/6/logo.png
     url: https://heated.studio
   - name: Estrella Galicia
-    logo: /images/companies/hijos-de-rivera.svg
+    logo: /images/companies/companies/7/logo.svg
     url: https://www.hijosderivera.com
   - name: Coca-Cola
-    logo: /images/companies/coca-cola.svg
+    logo: /images/companies/companies/8/logo.svg
     url: https://www.coca-cola.com
   - name: BBVA
-    logo: /images/companies/bbva.svg
+    logo: /images/companies/companies/9/logo.svg
     url: https://www.bbva.com
   - name: Telefónica
-    logo: /images/companies/telefonica.svg
+    logo: /images/companies/companies/10/logo.svg
     url: https://www.telefonica.com
   - name: AS
-    logo: /images/companies/as-com.svg
+    logo: /images/companies/companies/11/logo.svg
     url: https://as.com
   - name: HAVAS
-    logo: /images/companies/havas.png
+    logo: /images/companies/companies/12/logo.png
     url: https://www.havas.com
   - name: Andtonic
-    logo: /images/companies/andtonic.png
+    logo: /images/companies/companies/13/logo.png
     url: https://www.andtonic.es
   - name: IKEA
-    logo: /images/companies/ikea.svg
+    logo: /images/companies/companies/14/logo.svg
     url: https://www.ikea.com
   - name: Jaguar Land Rover
-    logo: /images/companies/jaguar-land-rover.svg
+    logo: /images/companies/companies/15/logo.svg
     url: https://www.jaguarlandrover.com
   - name: Xunta de Galicia
-    logo: /images/companies/xunta-de-galicia.svg
+    logo: /images/companies/companies/16/logo.svg
     url: https://www.xunta.gal
   - name: Indra
-    logo: /images/companies/indra.svg
+    logo: /images/companies/companies/17/logo.svg
     url: https://www.indracompany.com
   - name: IBM
-    logo: /images/companies/ibm.svg
+    logo: /images/companies/companies/18/logo.svg
     url: https://www.ibm.com
   - name: Dulcie
-    logo: /images/companies/dulcie-world.svg
+    logo: /images/companies/companies/19/logo.svg
     url: https://www.dulcie.world
   - name: Inditex
-    logo: /images/companies/inditex.svg
+    logo: /images/companies/companies/20/logo.svg
     url: https://www.inditex.com
   - name: Venice Biennale
-    logo: /images/companies/venice-biennale.svg
+    logo: /images/companies/companies/21/logo.svg
     url: https://www.labiennale.org
   - name: SpY Urban Art
-    logo: /images/companies/spy-urbanart.svg
+    logo: /images/companies/companies/22/logo.svg
     url: https://spy-urbanart.com
   - name: Nokia
-    logo: /images/companies/nokia.svg
+    logo: /images/companies/companies/23/logo.svg
     url: https://www.nokia.com
   - name: Bell Labs
-    logo: /images/companies/bell-labs.svg
+    logo: /images/companies/companies/24/logo.svg
     url: https://www.bell-labs.com
   - name: UDIT
-    logo: /images/companies/udit.png
+    logo: /images/companies/companies/25/logo.png
     url: https://www.udit.es
   - name: Angewandte Wien
-    logo: /images/companies/angewandte-kunst.svg
+    logo: /images/companies/companies/26/logo.svg
     url: https://uni-ak.ac.at
   - name: Domus Academy
-    logo: /images/companies/domus-academy.svg
+    logo: /images/companies/companies/27/logo.svg
     url: https://www.domusacademy.com
   - name: Huspy
-    logo: /images/companies/huspy.svg
+    logo: /images/companies/companies/28/logo.svg
     url: https://huspy.com
   - name: Pfizer
-    logo: /images/companies/pfizer.svg
+    logo: /images/companies/companies/29/logo.svg
     url: https://www.pfizer.com
   - name: Ubicuity
-    logo: /images/companies/ubicuity.svg
+    logo: /images/companies/companies/30/logo.svg
     url: https://ubicuity.com
   - name: Master LAV
-    logo: /images/companies/master-lav.png
+    logo: /images/companies/companies/31/logo.png
     url: https://master-lav.com
   - name: OIO Studio
-    logo: /images/companies/oio-studio.svg
+    logo: /images/companies/companies/32/logo.svg
     url: https://oio.studio
+exhibitions:
+  - name: Los Ingenios del Bosque
+    location: Galería Weber-Lutgen, Sevilla, Spain
+    startDate: 2026-09-17
+    endDate: 2026-10-17
+    link: >-
+      https://www.hoysevilla.app/planes/los-ingenios-del-bosque-galeria-weber-lutgen-sevilla/
+    works:
+      - amor-y-amor
+      - graznidos-en-la-jaula
+      - el-paradigma-de-la-soledad
+      - los-pajarillos-de-alfred
+      - diogenes-de-sinope-y-el-emperador
 testimonials: []

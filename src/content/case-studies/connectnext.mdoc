@@ -1,0 +1,57 @@
+---
+project: connectnext
+---
+
+# ConnectNeXT case study: designing the Tata Motors connected car apps
+
+ConnectNeXT is an infotainment and telematics platform developed by Tata Motors Research with my team. It allows users to interact more immersively with the car, get actionable data insights, and stay connected with the brand. The work involved the design, development and testing of six Android apps. These apps let users control the infotainment system, troubleshoot common vehicle problems, improve driving with data, get assistance in an emergency, and share music inside the car.
+
+## Context
+
+It is 2014. Vehicle infotainment systems are getting computation heavy. Customers want more connection, and driving needs to be data-informed. The competition has some derived solutions in the market. We needed to respond by building our own telematics solutions based on regional customer habits.
+
+I joined as a Lead from the PAT (Performance Attributes and Targeting) side, when dev and design already had some ideas and prototypes in testing. PAT is the group responsible for customer experience, and works with Design on new products.
+
+My task was to rethink and improve ConnectNeXT from a user-centric point of view. On a project like this you fight for the user, and you are not lured by cool technology that takes too much attention while driving. Making apps that do not demand attention was the task. Android Auto was still very new in the market at that time.
+
+## Work
+
+I worked with many design and dev teams, across 3 companies. We studied the designed screens and flows, and reviewed iconography, typography and information architecture. Nitpicking and presenting the user's point of view was the goal.
+
+We experimented with apps that adjust their visuals to the time of day. The interaction points were designed to be operated on roads full of potholes. We simulated this on a torture track, which helped us move critical decision points outside the primary interface area. We also researched in-vehicle safety, which comes first for apps used in vehicles.
+
+With benchmarking data, user studies and simulations, we wrote rough guidelines for vehicle-based apps on the Tata Motors platform. The idea was a central "mother-ship" app that configures itself based on the vehicle it is connected to, suggests compatible apps from the ecosystem, and sets them up. This is the ConnectNeXT app.
+
+About 150 use cases were designed, implemented and tested. Once the interface layer was sorted as a system, we scoped the feature matrix. Everything ran on the Smartlink protocol stack, so we worked through many connection, reconnection and disconnection cases over Bluetooth and USB. All these apps were published on the Play Store.
+
+## DriveNeXT: helping users drive better
+
+DriveNeXT analyses driving behaviour and suggests improvements. It runs algorithms tuned by the Tata Motors driving team and shows users insights into their driving habits. They can choose to drive for better mileage or better performance, and the app explains the actions that could get them there.
+
+## JukeCar: in-car music sharing
+
+JukeCar makes collaborative playlists when many people travel together in a car. Indian customers love music on long or group journeys. With music living on phones, playing each passenger's requests meant disconnecting Bluetooth and reconnecting another device, or switching cables. JukeCar lets the phone connected to the infotainment accept music streams from other phones over WiFi.
+
+## Smart Guides: smarter automotive manuals
+
+Car manuals are getting more complex, and people rarely carry them. Smart Guides lets users search the car manual and store important details such as chassis number, insurance and driving licence number for quick reference. It also became a touch-point for prospective customers to learn about the car before visiting a showroom.
+
+## ConnectNeXT: the mother-ship app
+
+ConnectNeXT lets the user configure the Tata app ecosystem with their car, as easily as possible. The app talks to a couple of ECUs in the car via the infotainment and identifies the car variant. Based on that, it shows the apps the user can use, and installs and configures them.
+
+## Emergency Assist: help when you need it
+
+Emergency Assist detects crashes via crash sensors and sends SOS messages to emergency contacts. Users configure the contacts, and the family can track the car. The user can also trigger an emergency manually. The phone can act as a beacon, emitting audio and light beeps to help find the car during a search and rescue.
+
+## Remote Control: sit back and relax
+
+How can I change the cooling from the rear seat, or operate the infotainment without disturbing the driver? These use cases matter most in chauffeur-driven cars. The Remote Control app lets users control the audio and cooling from their phone, the two changes passengers most often ask the driver to make.
+
+## Learnings
+
+This is one of the projects I am proud of. Thinking in terms of the whole process brought a lot to light: API calls, UI layers, car data, user privacy, vehicle variants, no internet, failure cases and edge cases. I learned JIRA, app ecosystems, CAN tools, vehicle diagnostics, vehicle safety and process maps, and how to run projects with many stakeholders.
+
+At first we only talked through bugs logged in JIRA; I knew people by their user names, not their faces. Some use cases were too hard to explain that way, so we ran all-day collaboration drives in and around Pune, with the app and infotainment developers sitting in a camouflaged car while we logged data and simulated events. We fixed more than 20 bugs a day. I won an award for my work on the project.
+
+Working on a connected product? [Read about me and get in touch](/about).

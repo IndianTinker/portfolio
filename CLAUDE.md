@@ -8,7 +8,7 @@ Use agent-browser if required to verify results.
 
 ## Stack
 
-- **Astro 7** (static output) + **Vercel adapter**. Content pages are prerendered (SSG); the Keystatic admin + API run as serverless routes on Vercel.
+- **Astro 7** (static output, `trailingSlash: 'never'`, `@astrojs/sitemap`) + **Vercel adapter**. Content pages are prerendered (SSG); the Keystatic admin + API run as serverless routes on Vercel.
 - **Keystatic** CMS in **Cloud storage** mode:
   - Structured content (YAML + Markdoc) is committed to this repo under `src/content/`.
   - Uploaded images are hosted on the **Keystatic Cloud CDN** — NOT in the repo. External image URLs and video links are also never stored in the repo.
@@ -63,7 +63,9 @@ npm run preview    # preview the build
 ## Status (2026-07-27)
 
 Built and passing `astro build`. All 13 projects + About migrated from `_legacy`.
-Deployment + Keystatic Cloud connection are **manual steps not yet done** — see
+Deployed at portfolio.rohitg.in. SEO pass done 2026-11-20 (canonical, sitemap,
+robots.txt, ConnectNeXT copy + case study). Old `rohitg.in/portfolio/*` redirects
+and the rohitg.in HTTPS fix live in the separate GitHub Pages repo — see
 `docs/plans/ROADMAP.md`.
 
 ## Conventions

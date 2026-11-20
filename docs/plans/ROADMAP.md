@@ -60,6 +60,15 @@ Status as of 2026-07-27. Branch: `astro-revamp`.
 
 - [ ] Colophon page (old `_legacy/colo.html`).
 - [ ] Per-project multiple images (currently 1–2 migrated each; add the rest via CMS).
-- [ ] OG images / richer SEO.
+- [ ] OG images.
+- [x] SEO pass (2026-11-20, from Search Console): ConnectNeXT title/summary/FAQ,
+  ConnectNeXT case study, About title + description, canonical tag, duplicate
+  `<title>` removed, sitemap (`@astrojs/sitemap`), `robots.txt`, `trailingSlash: 'never'`.
+  Plan doc: https://claude.ai/artifact/HL7g5T1QVH8C8o5H4SmfST
+- [ ] SEO, outside this repo (GitHub Pages repo for rohitg.in): fix HTTPS cert
+  (serves `*.github.io`) and redirect old `rohitg.in/portfolio/*` pages to
+  portfolio.rohitg.in (option A: meta-refresh + canonical stubs). Do after deploy.
+- [ ] Submit `https://portfolio.rohitg.in/sitemap-index.xml` in Search Console;
+  request indexing for `/projects/connectnext`. Re-check GSC ~4 weeks after.
 - [ ] Delete `_legacy/` once you're happy nothing else needs porting.
 - [ ] Re-add the country-based greeting (old home did this) if wanted.
